@@ -4,7 +4,7 @@
       <a routerLink="/catalogo" class="volver">← Seguir comprando</a>
       <h1>Tu carrito</h1>
       @if (tienda.items().length > 0) {
-        <p>Revisa tus productos antes de confirmar el pedido.</p>
+        <p>Revisá tus productos antes de confirmar el pedido.</p>
       }
     </div>
   </div>
@@ -12,7 +12,7 @@
   @if (tienda.items().length === 0) {
     <div class="vacio">
       <h2>Tu carrito está vacío</h2>
-      <p>Explora el catálogo y encuentra algo que te guste.</p>
+      <p>Explorá el catálogo y encontrá algo que te guste.</p>
       <a routerLink="/catalogo" class="btn">Ir al catálogo</a>
     </div>
   } @else {
@@ -34,7 +34,7 @@
                 <div>
                   <span class="categoria">{{ i.producto.categoria }}</span>
                   <h2><a [routerLink]="['/producto', i.producto.id]">{{ i.producto.nombre }}</a></h2>
-                  <p class="precio-unitario">{{ i.producto.precio | currency: 'USD' }} por unidad</p>
+                  <p class="precio-unitario">{{ i.producto.precio | currency:'ARS':'symbol-narrow':'1.0-0' }} por unidad</p>
                 </div>
                 <button type="button" class="quitar" (click)="tienda.quitar(i.producto.id)"
                         [attr.aria-label]="'Quitar ' + i.producto.nombre + ' del carrito'">Quitar</button>
@@ -51,7 +51,7 @@
                 </div>
                 <div class="subtotal">
                   <span>Subtotal</span>
-                  <strong>{{ i.cantidad * i.producto.precio | currency: 'USD' }}</strong>
+                  <strong>{{ i.cantidad * i.producto.precio | currency:'ARS':'symbol-narrow':'1.0-0' }}</strong>
                 </div>
               </div>
             </div>
@@ -67,7 +67,7 @@
         </div>
         <div class="resumen-fila total">
           <span>Total</span>
-          <strong>{{ tienda.total() | currency: 'USD' }}</strong>
+          <strong>{{ tienda.total() | currency:'ARS':'symbol-narrow':'1.0-0' }}</strong>
         </div>
 
         @if (error()) {
@@ -82,7 +82,7 @@
             <a routerLink="/pagos" class="simular-pago">Probar pago simulado</a>
           }
         } @else {
-          <a routerLink="/login" class="btn">Ingresa para confirmar tu pedido</a>
+          <a routerLink="/login" class="btn">Ingresá para confirmar tu pedido</a>
         }
       </aside>
     </div>

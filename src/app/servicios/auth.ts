@@ -1,4 +1,4 @@
-import { Injectable, inject, signal,computed } from '@angular/core';
+import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { APP_URL } from '../config';
 import { Perfil, RespuestaLogin } from '../modelos/auth';
@@ -7,16 +7,21 @@ import { Perfil, RespuestaLogin } from '../modelos/auth';
 export class Auth {
   private http = inject(HttpClient);
 
-  // Al abrir la app, lee lo que quedó guardado (si no hay nada: null)
   readonly token = signal(localStorage.getItem('token'));
   readonly nombre = signal(localStorage.getItem('nombre'));
   readonly rol = signal(localStorage.getItem('rol'));
 
   readonly esAdmin = computed(() =>
-  this.token() !== null && this.rol() === 'admin');
+    this.token() !== null && this.rol() === 'admin'
+  );
 
   login(email: string, password: string) {
     return this.http.post<RespuestaLogin>(`${APP_URL}/auth/login`, { email, password });
+  }
+
+  // Nuevo: registra un cliente nuevo en el backend
+  registro(nombre: string, email: string, password: string) {
+    return this.http.post(`${APP_URL}/auth/registro`, { nombre, email, password });
   }
 
   guardar(respuesta: RespuestaLogin) {
@@ -37,7 +42,7 @@ export class Auth {
     this.rol.set(null);
   }
 
-  perfil(){
+  perfil() {
     return this.http.get<Perfil>(`${APP_URL}/auth/perfil`);
   }
 }

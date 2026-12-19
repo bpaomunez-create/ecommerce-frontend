@@ -1,20 +1,70 @@
-<section class="pagina">
-  <h1>Catálogo de productos</h1>
+<div class="catalogo-wrapper">
+  <canvas #particles class="particles-canvas"></canvas>
 
-  @if (tienda.cargando()) {
-    <p>Cargando productos...</p>
-  } @else if (tienda.error()) {
-    <p class="error">{{ tienda.error() }}</p>
-    <button type="button" (click)="tienda.cargarProductos()">Reintentar</button>
-  } @else {
-    <div class="grilla">
-      @for (p of tienda.productos(); track p.id) {
-        <app-tarjeta-product [producto]="p" (agregar)="tienda.agregar($event)" />
-      } @empty {
-        <p>Todavía no hay productos. Créalos en la API con POST /productos.</p>
-      }
+  <div class="catalogo-contenido">
+    <!-- HERO con fondo tornasol y foto a la derecha -->
+    <section class="hero-split">
+      <div class="hero-texto">
+        <div class="hero-eyebrow">✦ TALLER DE IMPRESIÓN 3D</div>
+        <h1 class="hero-title">
+          Imprimimos tus<br />
+          <span>ideas en 3D</span> 🚀
+        </h1>
+        <p class="hero-sub">
+          Letras, llaveros, cuadros y figuras personalizadas. Hecho en Argentina, a tu manera.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" (click)="scrollToCatalogo()">Explorá el catálogo ↗</button>
+          <button class="btn-secondary">Armá tu pedido</button>
+        </div>
+        <div class="hero-tag">● HECHO EN ARGENTINA</div>
+      </div>
+
+      <div class="hero-imagen">
+        <div class="hero-imagen-card">
+          <img src="https://images.unsplash.com/photo-1615840287214-7ff58936c4cf?w=900&q=80" alt="Impresora 3D imprimiendo una pieza" />
+          <span class="hero-chip-top">TALLER 01</span>
+          <span class="hero-chip-bottom">● IMPRESIÓN EN CURSO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de features -->
+    <section class="hero-features">
+      <div class="feature-item"><span>📦</span> Envíos a todo el país</div>
+      <div class="feature-item"><span>✨</span> Personalizá a tu manera</div>
+      <div class="feature-item"><span>⚡</span> Hecho a pedido en Argentina</div>
+    </section>
+
+    <!-- Catálogo -->
+    <div class="catalogo-header" id="catalogo">
+      <div class="hero-eyebrow">✦ CATÁLOGO</div>
+      <h1>Elegí tu próxima creación</h1>
+      <p>Personalizá tus favoritos y armá tu pedido.</p>
     </div>
-  }
-</section>
 
-<button routerLink="/">Ir al inicio</button>
+    <div class="catalogo-chips">
+      <button class="chip">Todo</button>
+      <button class="chip">Letras</button>
+      <button class="chip">Llaveros</button>
+      <button class="chip">Cuadros</button>
+      <button class="chip">Figuras</button>
+      <button class="chip">Soportes</button>
+    </div>
+
+    @if (tienda.cargando()) {
+      <p>Cargando productos...</p>
+    } @else if (tienda.error()) {
+      <p class="error">{{ tienda.error() }}</p>
+      <button class="btn-primary" (click)="tienda.cargarProductos()">Reintentar</button>
+    } @else {
+      <div class="grilla">
+        @for (p of tienda.productos(); track p.id) {
+          <app-tarjeta-product [producto]="p" (agregar)="tienda.agregar($event)" />
+        } @empty {
+          <p>Todavía no hay productos 😢</p>
+        }
+      </div>
+    }
+  </div>
+</div>

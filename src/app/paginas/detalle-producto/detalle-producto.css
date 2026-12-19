@@ -1,56 +1,41 @@
 :host {
   display: block;
-  --detalle-ink: #111827;
-  --detalle-muted: #596579;
-  --detalle-blue: #2563eb;
-  --detalle-blue-dark: #1d4ed8;
-  --detalle-line: #e5e7eb;
-  color: var(--detalle-ink);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text, #f4f4f6);
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 .pagina {
-  width: min(100% - 40px, 1180px);
-  min-height: calc(100vh - 70px);
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 0 64px;
+  padding: 32px 24px 80px;
 }
 
 .pagina > a {
   display: inline-flex;
-  min-height: 42px;
   align-items: center;
   gap: 8px;
   margin-bottom: 22px;
-  color: var(--detalle-muted);
+  color: #8f8f9f;
   font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
+  font-weight: 500;
   transition: color 160ms ease;
 }
 
 .pagina > a::before {
   content: '←';
-  color: var(--detalle-blue);
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .pagina > a:hover {
-  color: var(--detalle-blue);
-}
-
-.pagina > a:focus-visible,
-.detalle button:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.4);
-  outline-offset: 3px;
+  color: #f4f4f6;
 }
 
 .detalle {
   overflow: hidden;
-  border: 1px solid var(--detalle-line);
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 12px 36px rgba(17, 24, 39, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  background: #12121a;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
 }
 
 .detalle > div {
@@ -64,9 +49,9 @@
     "imagen comprar";
   align-content: center;
   align-items: start;
-  column-gap: clamp(28px, 5vw, 72px);
+  column-gap: clamp(28px, 5vw, 64px);
   row-gap: 18px;
-  padding: clamp(24px, 5vw, 64px);
+  padding: clamp(24px, 5vw, 56px);
 }
 
 .detalle .foto {
@@ -75,37 +60,38 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 14px;
-  background: #f3f4f6;
-  object-fit: contain;
+  background: #181824;
+  object-fit: cover;
 }
 
 .detalle h1 {
   grid-area: titulo;
   align-self: end;
   margin: 0;
-  color: var(--detalle-ink);
-  font-size: clamp(28px, 4vw, 46px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
+  color: #f4f4f6;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
 
 .detalle .precio {
   grid-area: precio;
   margin: 0;
-  color: var(--detalle-ink);
-  font-size: clamp(23px, 3vw, 30px);
+  color: #ff4d8d;
+  font-size: clamp(24px, 3vw, 30px);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .detalle > div > p:nth-of-type(2) {
   grid-area: descripcion;
   margin: 0;
-  color: var(--detalle-muted);
+  color: #8f8f9f;
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.7;
   white-space: pre-line;
 }
 
@@ -116,51 +102,53 @@
   align-items: center;
   gap: 9px;
   margin: 0;
-  padding: 9px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: #ecfdf5;
-  color: #047857;
-  font-size: 13px;
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+  font-size: 12px;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .detalle > div > p:nth-of-type(3)::before {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: currentColor;
   content: '';
 }
 
 .detalle > div:has(button:disabled) > p:nth-of-type(3) {
-  background: #fef2f2;
-  color: #b91c1c;
+  background: rgba(255, 77, 141, 0.12);
+  color: #ff4d8d;
 }
 
 .detalle button {
   grid-area: comprar;
   width: 100%;
-  min-height: 54px;
-  padding: 14px 20px;
+  min-height: 50px;
+  padding: 13px 20px;
   border: 0;
-  border-radius: 999px;
-  background: var(--detalle-blue);
+  border-radius: 12px;
+  background: #ff4d8d;
   color: #fff;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  transition: opacity 160ms ease, transform 160ms ease;
 }
 
 .detalle button:hover:not(:disabled) {
+  opacity: 0.92;
   transform: translateY(-1px);
-  background: var(--detalle-blue-dark);
-  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
 }
 
 .detalle button:disabled {
-  background: #9ca3af;
+  background: #2a2a3a;
+  color: #6b6b80;
   cursor: not-allowed;
 }
 
@@ -179,29 +167,25 @@
 .pagina > p,
 .pagina > h1 {
   margin: 24px 0;
+  color: #f4f4f6;
 }
 
 .pagina > p {
-  color: var(--detalle-muted);
+  color: #8f8f9f;
   line-height: 1.6;
 }
 
 .pagina > .error {
   padding: 16px 18px;
-  border: 1px solid #fecaca;
+  border: 1px solid rgba(255, 77, 141, 0.3);
   border-radius: 10px;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: rgba(255, 77, 141, 0.08);
+  color: #ff8fb8;
 }
 
 @media (max-width: 760px) {
   .pagina {
-    width: min(100% - 32px, 620px);
-    padding: 22px 0 44px;
-  }
-
-  .pagina > a {
-    margin-bottom: 14px;
+    padding: 22px 16px 48px;
   }
 
   .detalle > div {
@@ -214,51 +198,10 @@
       "stock"
       "comprar";
     row-gap: 16px;
-    padding: clamp(18px, 5vw, 32px);
-  }
-
-  .detalle .foto {
-    max-height: 520px;
+    padding: 20px;
   }
 
   .detalle h1 {
-    font-size: clamp(27px, 7vw, 38px);
-  }
-
-  .detalle > div:not(:has(.foto)) {
-    grid-template-areas:
-      "titulo"
-      "precio"
-      "descripcion"
-      "stock"
-      "comprar";
-  }
-}
-
-@media (max-width: 420px) {
-  .pagina {
-    width: min(100% - 24px, 620px);
-    padding-top: 16px;
-  }
-
-  .detalle {
-    border-radius: 15px;
-  }
-
-  .detalle > div {
-    padding: 16px;
-  }
-
-  .detalle .foto {
-    border-radius: 10px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+    font-size: clamp(26px, 7vw, 36px);
   }
 }
